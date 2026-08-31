@@ -8,6 +8,12 @@ The original use case: two Sinden Lightguns need to be connected to a PC that's 
 
 Running a small Raspberry Pi 4 right next to the guns and exporting their USB devices over Ethernet via USB/IP turned out to be a much more reliable way.
 
+## Why a Pi 4 specifically
+
+Older/cheaper boards (Pi 1, Pi 3B+) route all their USB ports and their Ethernet through a single internal USB 2.0 link shared with the SoC — meaning two simultaneous high-bandwidth isochronous camera streams already compete for bandwidth internally, before the network is even involved. The Pi 4 is the first model with a genuinely separate USB controller and Gigabit Ethernet on independent buses.
+
+If your use case is less demanding (a single low-bandwidth device, keyboards/storage/serial devices, no simultaneous isochronous video streams), a cheaper/smaller board is likely to be fine.
+
 ## What does it do?
 
 `setup-usbip.sh` sets up the Pi so that USB sharing is fully automatic and needs no manual steps after a reboot:
